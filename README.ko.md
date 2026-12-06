@@ -208,46 +208,6 @@ UTF-8 BOM INI를 사용합니다. 직접 편집할 때 따옴표 값 안의 역�
 - 날짜 없는 로그의 자정 넘김은 자동 추정하지 않습니다. 날짜가 있는 형식으로 바꾸거나 기준일별로 나누어 읽어야 합니다.
 - ZIP은 먼저 압축을 풀고 폴더를 지정해야 합니다.
 
-## 소스에서 빌드
-
-### Build
-
-Visual Studio의 .NET 데스크톱 개발 도구와 .NET Framework 4.8 개발자 팩이 필요합니다. `LogAnalyzer.sln`을 열어 Release로 빌드하거나 다음을 실행합니다.
-
-```powershell
-.\build.ps1
-```
-
-### Test
-
-```powershell
-.\build.ps1 -Test
-```
-
-샘플 로그 테스트까지 하려면 먼저 샘플 ZIP을 지정합니다. 샘플은 저장소에 없습니다.
-
-```powershell
-$env:LOGANALYZER_SAMPLE_ZIP = '.\sample-logs\2026-11-16.zip'
-```
-
-UI 테스트는 압축을 푼 샘플 폴더를 받으며 43,312줄을 기준으로 합니다. 테스트용 설정은 Tests 출력 폴더에, 캡처는 `artifacts`에 생성합니다.
-
-```powershell
-.\Tests\bin\Release\Tests.exe --ui .\sample-logs\2026-11-16
-```
-
-샘플 검증 결과: 파일 30개(빈 파일 13개), 로그 43,312줄, `Sequence Start` 검색 326건, 기본 키워드 이벤트 847건. 형식·인코딩·INI 오류, 취소, 테마, 검색·차트의 원문 이동 테스트를 포함합니다.
-
-### Release
-
-`Program.cs`와 `installer\LogAnalyzer.iss`의 버전을 올린 뒤 [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7.4 이상으로 `dist\LogAnalyzer-Setup.exe`를 만듭니다. `ISCC.exe`가 기본 위치에 없으면 `-CompilerPath`로 지정하세요.
-
-```powershell
-.\installer\build-setup.ps1
-```
-
-만든 Setup은 업데이트 확인이 조회하는 [LogAnalyzer_Release](https://github.com/mrkim0118/LogAnalyzer_Release) 저장소에 올립니다.
-
 ## 프로젝트 구조
 
 | Path | Contents |

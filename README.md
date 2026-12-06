@@ -205,46 +205,6 @@ The default install folder is `%LOCALAPPDATA%\Programs\LogAnalyzer`. Settings ar
 - A date change at midnight is not inferred for logs without dates. Use a format with dates, or load them by base date.
 - Extract ZIP files before selecting the folder.
 
-## Build from Source
-
-### Build
-
-Visual Studio with the .NET desktop development tools and the .NET Framework 4.8 developer pack are required. Open `LogAnalyzer.sln` and build Release, or run:
-
-```powershell
-.\build.ps1
-```
-
-### Test
-
-```powershell
-.\build.ps1 -Test
-```
-
-To include the sample log test, point to the sample ZIP first. It is not in the repository.
-
-```powershell
-$env:LOGANALYZER_SAMPLE_ZIP = '.\sample-logs\2026-11-16.zip'
-```
-
-The UI test takes the folder of the extracted sample and expects its 43,312 rows. It writes its settings to the Tests output folder and captures to `artifacts`.
-
-```powershell
-.\Tests\bin\Release\Tests.exe --ui .\sample-logs\2026-11-16
-```
-
-Results on the sample: 30 files (13 empty), 43,312 rows, 326 search hits for `Sequence Start` and 847 events of the default keywords. The tests also cover format, encoding and INI errors, cancellation, themes, and moving from search and chart to the original row.
-
-### Release
-
-Raise the version in `Program.cs` and `installer\LogAnalyzer.iss`, then build `dist\LogAnalyzer-Setup.exe` with [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7.4 or later. Pass `-CompilerPath` if `ISCC.exe` is not in a default location.
-
-```powershell
-.\installer\build-setup.ps1
-```
-
-Upload the setup to the [LogAnalyzer_Release](https://github.com/mrkim0118/LogAnalyzer_Release) repository, which the update check reads.
-
 ## Project Layout
 
 | Path | Contents |
